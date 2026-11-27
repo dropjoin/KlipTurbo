@@ -58,11 +58,34 @@ def render(
     out_path: str,
     audio_path: str | None = None,
     ass_path: str = "klip.ass",
+    background_path: str | None = None,
 ) -> str:
-    """Render MP4 vertikal. Kembalikan out_path."""
+    """Render MP4 vertikal. Kembalikan out_path.
+
+    Bila background_path diisi, video itu dipakai sebagai latar
+    (di-loop, di-scale dan di-crop ke 1080x1920).
+    """
     total = sum(durasi)
     with open(ass_path, "w", encoding="utf-8") as fh:
         fh.write(buat_ass(judul, baris, durasi))
+
+    if background_path:
+        cmd = ["ffmpeg", "-y", "-stream_loop", "-1", "-i", background_path]
+        if audio_path:
+            cmd += ["-i", audio_path]
+        else:
+            cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+        cmd += [
+            "-vf",
+            f"scale={LEBAR}:{TINGGI}:force_original_aspect_ratio=increase,"
+            f"crop={LEBAR}:{TINGGI},ass={ass_path}",
+            "-t", f"{total:.2f}",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-shortest",
+            out_path,
+        ]
+        _jalankan(cmd)
+        return out_path
 
     latar_gradien = (
         f"gradients=s={LEBAR}x{TINGGI}:c0=0x0f2027:c1=0x203a43:"

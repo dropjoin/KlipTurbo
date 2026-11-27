@@ -28,6 +28,22 @@ Tanpa suara:
 python -m klip_turbo "kopi robusta" --no-voice -o kopi.mp4
 ```
 
+Latar video sendiri (di-loop dan di-crop ke vertikal):
+
+```bash
+python -m klip_turbo "Judul Video" --script naskah.txt --background latar.mp4 -o hasil.mp4
+```
+
+## Contoh
+
+Folder `examples/` berisi naskah siap pakai:
+
+```bash
+python -m klip_turbo "Planet Hujan Besi" --script examples/planet-hujan-besi.txt -o planet.mp4
+python -m klip_turbo "Kopi Robusta" --script examples/kopi-robusta.txt -o kopi.mp4
+python -m klip_turbo "Tari Piring" --script examples/tari-piring.txt -o tari.mp4
+```
+
 ## Cara kerja
 
 1. `klip_turbo/script.py` menyusun naskah dari topik (template hook)
@@ -39,8 +55,8 @@ python -m klip_turbo "kopi robusta" --no-voice -o kopi.mp4
 
 ## Status
 
-Versi 0.1. Roadmap: latar dari foto/video sendiri, musik latar,
-pilihan gaya subtitle, dan naskah dari model AI.
+Versi 0.2. Roadmap: musik latar, pilihan gaya subtitle,
+dan naskah dari model AI.
 
 ## Lisensi
 
